@@ -34,7 +34,7 @@
         <commons-crypto.version>1.2.0</commons-crypto.version>
         <commons-pool2.version>2.13.0</commons-pool2.version>
         <fastjson.version>2.0.60</fastjson.version>
-        <mybatis-plus.version>3.5.0</mybatis-plus.version>
+        <mybatis-plus.version>3.5.16</mybatis-plus.version>
         <dubbo.version>3.0.8</dubbo.version>
 
         <hibernate-validator.version>7.0.0.Final</hibernate-validator.version>
@@ -134,6 +134,13 @@
                 <groupId>org.apache.dubbo</groupId>
                 <artifactId>dubbo-spring-boot-starter</artifactId>
                 <version>${dubbo.version}</version>
+            </dependency>
+
+            <!-- MyBatis-Plus JSQLParser for SQL parsing -->
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-jsqlparser-4.9</artifactId>
+                <version>${mybatis-plus.version}</version>
             </dependency>
 
             <dependency>

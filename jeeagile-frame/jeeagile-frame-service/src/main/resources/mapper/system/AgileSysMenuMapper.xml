@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.jeeagile.frame.mapper.system.AgileSysMenuMapper">
+
+    <!-- 查询角色的叶子节点菜单ID -->
+    <select id="selectLeafMenuIdsByRoleId" resultType="java.lang.String">
+        SELECT rm.menu_id
+        FROM agile_sys_role_menu rm
+        LEFT JOIN agile_sys_menu m ON rm.menu_id = m.id
+        WHERE rm.role_id = #{roleId}
+          AND NOT EXISTS (
+              SELECT 1 FROM agile_sys_menu child WHERE child.parent_id = rm.menu_id
+          )
+    </select>
+
+</mapper>

@@ -27,7 +27,7 @@
           <span>v{{scope.row.processVersion}}</span>
         </template>
       </el-table-column>
-      <el-table-column label="发布时间" align="center" prop="deploymentTime" width="150px"/>
+      <el-table-column label="发布时间" align="center" prop="deploymentTime" width="180px"/>
       <el-table-column label="流程状态" align="center" prop="suspensionState">
         <template slot-scope="scope">
           <el-tag type="success" v-if="scope.row.suspensionState === 1">激活</el-tag>

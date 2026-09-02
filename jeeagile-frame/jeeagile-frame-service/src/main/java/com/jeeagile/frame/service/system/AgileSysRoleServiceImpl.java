@@ -12,6 +12,7 @@ import com.jeeagile.frame.entity.system.AgileSysRole;
 import com.jeeagile.frame.entity.system.AgileSysRoleDept;
 import com.jeeagile.frame.entity.system.AgileSysRoleMenu;
 import com.jeeagile.frame.entity.system.AgileSysUserRole;
+import com.jeeagile.frame.mapper.system.AgileSysMenuMapper;
 import com.jeeagile.frame.mapper.system.AgileSysRoleMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 
@@ -32,6 +33,9 @@ public class AgileSysRoleServiceImpl extends AgileBaseServiceImpl<AgileSysRoleMa
 
     @Autowired
     private IAgileSysMenuService agileSysMenuService;
+
+    @Autowired
+    private AgileSysMenuMapper agileSysMenuMapper;
 
     @Autowired
     private IAgileSysDeptService agileSysDeptService;
@@ -147,22 +151,14 @@ public class AgileSysRoleServiceImpl extends AgileBaseServiceImpl<AgileSysRoleMa
     }
 
     /**
-     * 查询角色已分配菜单
+     * 查询角色已分配菜单（叶子节点）
      *
      * @param roleId
      * @return
      */
     private List<String> selectRoleMenuIdList(Serializable roleId) {
-        LambdaQueryWrapper<AgileSysRoleMenu> lambdaQueryWrapper = new LambdaQueryWrapper<>();
-        lambdaQueryWrapper.eq(AgileSysRoleMenu::getRoleId, roleId);
-        List<AgileSysRoleMenu> roleMenuList = agileSysRoleMenuService.list(lambdaQueryWrapper);
-        List<String> roleMenuIdList = new ArrayList<>();
-        for (AgileSysRoleMenu sysRoleMenu : roleMenuList) {
-            if (!agileSysMenuService.hasChild(sysRoleMenu.getMenuId())) {
-                roleMenuIdList.add(sysRoleMenu.getMenuId());
-            }
-        }
-        return roleMenuIdList;
+        // 直接通过 SQL 查询角色的叶子节点菜单（1次SQL，使用 NOT EXISTS 排除有子节点的菜单）
+        return agileSysMenuMapper.selectLeafMenuIdsByRoleId(roleId.toString());
     }
 
     /**

@@ -24,6 +24,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.web.context.WebServerInitializedEvent;
 import org.springframework.context.ApplicationListener;
 import org.springframework.core.annotation.Order;
+import org.springframework.core.env.Environment;
 import org.springframework.stereotype.Component;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
@@ -48,11 +49,28 @@ import java.util.List;
 public class AgileLoggerAspect implements ApplicationListener<WebServerInitializedEvent> {
     @Autowired
     private AgileLoggerAsyncTask agileLoggerAsyncTask;
+    @Autowired
+    private Environment environment;
 
     /**
      * 应用服务端口
      */
     private int serverPort;
+
+    /**
+     * 是否为本地开发环境
+     */
+    private boolean isLocalEnv() {
+        String[] activeProfiles = environment.getActiveProfiles();
+        if (activeProfiles.length > 0) {
+            for (String profile : activeProfiles) {
+                if ("local".equalsIgnoreCase(profile) || "dev".equalsIgnoreCase(profile)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
 
     /**
      * 定义切点
@@ -95,6 +113,10 @@ public class AgileLoggerAspect implements ApplicationListener<WebServerInitializ
      * @param executeTime
      */
     private void saveAgileSysLogger(ProceedingJoinPoint joinPoint, Throwable throwable, Object rtnObject, long executeTime) {
+        // 本地环境不记录日志
+        if (isLocalEnv()) {
+            return;
+        }
         try {
             MethodSignature methodSignature = (MethodSignature) joinPoint.getSignature();
             Method method = methodSignature.getMethod();

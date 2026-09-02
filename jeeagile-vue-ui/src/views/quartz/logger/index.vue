@@ -53,7 +53,7 @@
       <el-table-column label="任务分组" align="center" prop="jobGroup" :show-overflow-tooltip="true"/>
       <el-table-column label="Bean名称" align="center" prop="beanName" :show-overflow-tooltip="true"/>
       <el-table-column label="执行方法" align="center" prop="methodName" :show-overflow-tooltip="true"/>
-      <el-table-column label="执行时间" align="center" prop="startTime" width="150px"/>
+      <el-table-column label="执行时间" align="center" prop="startTime" width="180px"/>
       <el-table-column label="执行状态" align="center" prop="status">
         <template slot-scope="scope">
           <el-tag size="mini" :type="AgileSuccessFail.getTag(scope.row.status)">
