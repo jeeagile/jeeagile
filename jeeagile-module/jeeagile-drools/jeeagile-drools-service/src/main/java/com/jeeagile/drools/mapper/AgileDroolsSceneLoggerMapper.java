@@ -23,7 +23,7 @@ public interface AgileDroolsSceneLoggerMapper extends AgileBaseMapper<AgileDrool
      */
     @Select(" SELECT count(1)" +
             " FROM " +
-            "   AGILE_DROOLS_SCENE_LOGGER " +
+            "   agile_drools_scene_logger " +
             " WHERE " +
             "   SCENE_ID = #{sceneId} ")
     Integer getExecuteCount(@Param("sceneId") String sceneId);
@@ -35,7 +35,7 @@ public interface AgileDroolsSceneLoggerMapper extends AgileBaseMapper<AgileDrool
      */
     @Select(" SELECT count(1)" +
             " FROM " +
-            "   AGILE_DROOLS_SCENE_LOGGER " +
+            "   agile_drools_scene_logger " +
             " WHERE " +
             "   EXECUTE_STATUS = '1' " +
             "   AND SCENE_ID = #{sceneId} ")
@@ -47,7 +47,7 @@ public interface AgileDroolsSceneLoggerMapper extends AgileBaseMapper<AgileDrool
      */
     @Select(" SELECT count(1)" +
             " FROM " +
-            "   AGILE_DROOLS_SCENE_LOGGER " +
+            "   agile_drools_scene_logger " +
             " WHERE " +
             "   EXECUTE_STATUS = '0' " +
             "   AND SCENE_ID = #{sceneId} ")
@@ -60,7 +60,7 @@ public interface AgileDroolsSceneLoggerMapper extends AgileBaseMapper<AgileDrool
      */
     @Select(" SELECT MAX(EXECUTE_TIME) " +
             " FROM " +
-            "   AGILE_DROOLS_SCENE_LOGGER " +
+            "   agile_drools_scene_logger " +
             " WHERE " +
             "   SCENE_ID = #{sceneId} ")
     Integer getMaxTime(@Param("sceneId") String sceneId);
@@ -72,7 +72,7 @@ public interface AgileDroolsSceneLoggerMapper extends AgileBaseMapper<AgileDrool
      */
     @Select(" SELECT MIN(EXECUTE_TIME) " +
             " FROM " +
-            "   AGILE_DROOLS_SCENE_LOGGER " +
+            "   agile_drools_scene_logger " +
             " WHERE " +
             "   SCENE_ID = #{sceneId} ")
     Integer getMinTime(@Param("sceneId") String sceneId);
@@ -84,7 +84,7 @@ public interface AgileDroolsSceneLoggerMapper extends AgileBaseMapper<AgileDrool
      */
     @Select(" SELECT AVG(EXECUTE_TIME) " +
             " FROM " +
-            "   AGILE_DROOLS_SCENE_LOGGER " +
+            "   agile_drools_scene_logger " +
             " WHERE " +
             "   SCENE_ID = #{sceneId} ")
     Integer getAverageTime(@Param("sceneId") String sceneId);
@@ -97,7 +97,7 @@ public interface AgileDroolsSceneLoggerMapper extends AgileBaseMapper<AgileDrool
     @Select(" SELECT * FROM (" +
             "   SELECT DATE_FORMAT(START_TIME,'%Y-%m-%d') executeDate, COUNT(1) executeCount" +
             "   FROM " +
-            "       AGILE_DROOLS_SCENE_LOGGER " +
+            "       agile_drools_scene_logger " +
             "   WHERE " +
             "       START_TIME >= #{agileDroolsSceneLogger.startTime} " +
             "       AND START_TIME <= #{agileDroolsSceneLogger.endTime} " +
@@ -113,9 +113,9 @@ public interface AgileDroolsSceneLoggerMapper extends AgileBaseMapper<AgileDrool
     @Select(" SELECT * FROM (" +
             "   SELECT DATE_FORMAT(START_TIME,'%Y-%m-%d') executeDate, COUNT(1) successCount" +
             "   FROM " +
-            "       AGILE_DROOLS_SCENE_LOGGER " +
+            "       agile_drools_scene_logger " +
             "   WHERE " +
-            "       EXECUTE_STATUS = '1' " +
+            "       EXECUTE_STATUS = '0' " +
             "       AND START_TIME >= #{agileDroolsSceneLogger.startTime} " +
             "       AND START_TIME <= #{agileDroolsSceneLogger.endTime} " +
             "       AND SCENE_ID = #{agileDroolsSceneLogger.sceneId} " +
@@ -130,9 +130,9 @@ public interface AgileDroolsSceneLoggerMapper extends AgileBaseMapper<AgileDrool
     @Select(" SELECT * FROM (" +
             "   SELECT DATE_FORMAT(START_TIME,'%Y-%m-%d') executeDate, COUNT(1) errorCount" +
             "   FROM " +
-            "       AGILE_DROOLS_SCENE_LOGGER " +
+            "       agile_drools_scene_logger " +
             "   WHERE " +
-            "       EXECUTE_STATUS = '0' " +
+            "       EXECUTE_STATUS = '1' " +
             "       AND START_TIME >= #{agileDroolsSceneLogger.startTime} " +
             "       AND START_TIME <= #{agileDroolsSceneLogger.endTime} " +
             "       AND SCENE_ID = #{agileDroolsSceneLogger.sceneId} " +
@@ -146,7 +146,7 @@ public interface AgileDroolsSceneLoggerMapper extends AgileBaseMapper<AgileDrool
     @Select(" SELECT * FROM (" +
             "   SELECT DATE_FORMAT(start_time,'%Y-%m-%d') executeDate, MAX(execute_time) maxTime" +
             "   FROM " +
-            "       AGILE_DROOLS_SCENE_LOGGER " +
+            "       agile_drools_scene_logger " +
             "   WHERE " +
             "       START_TIME >= #{agileDroolsSceneLogger.startTime} " +
             "       AND START_TIME <= #{agileDroolsSceneLogger.endTime} " +
@@ -162,7 +162,7 @@ public interface AgileDroolsSceneLoggerMapper extends AgileBaseMapper<AgileDrool
     @Select(" SELECT * FROM (" +
             "   SELECT DATE_FORMAT(START_TIME,'%Y-%m-%d') executeDate, AVG(EXECUTE_TIME) averageTime" +
             "   FROM " +
-            "       AGILE_DROOLS_SCENE_LOGGER " +
+            "       agile_drools_scene_logger " +
             "   WHERE " +
             "       START_TIME >= #{agileDroolsSceneLogger.startTime} " +
             "       AND START_TIME <= #{agileDroolsSceneLogger.endTime} " +
@@ -178,7 +178,7 @@ public interface AgileDroolsSceneLoggerMapper extends AgileBaseMapper<AgileDrool
     @Select(" SELECT * FROM (" +
             "   SELECT DATE_FORMAT(START_TIME,'%Y-%m-%d') executeDate, MIN(EXECUTE_TIME) minTime" +
             "   FROM " +
-            "       AGILE_DROOLS_SCENE_LOGGER " +
+            "       agile_drools_scene_logger " +
             "   WHERE " +
             "       START_TIME >= #{agileDroolsSceneLogger.startTime} " +
             "       AND START_TIME <= #{agileDroolsSceneLogger.endTime} " +

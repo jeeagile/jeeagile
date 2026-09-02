@@ -36,4 +36,8 @@ export const detailDroolsSceneInfo  = data => postApi('/drools/scene/info', data
 /**
  * 执行规则引擎 规则场景
  */
-export const executeDroolsScene  = data => postApi('/drools/scene/execute', data)
+export const executeDroolsScene = (sceneCode, data) => postApi(`/drools/scene/execute/${sceneCode}`, data)
+/**
+ * 更新场景状态
+ */
+export const changeDroolsSceneStatus = data => postApi('/drools/scene/changeStatus', data)

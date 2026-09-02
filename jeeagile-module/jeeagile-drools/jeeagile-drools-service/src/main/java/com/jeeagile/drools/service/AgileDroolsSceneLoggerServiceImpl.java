@@ -42,9 +42,6 @@ public class AgileDroolsSceneLoggerServiceImpl extends AgileBaseServiceImpl<Agil
             if (AgileStringUtil.isNotEmpty(agileDroolsSceneLogger.getSceneName())) {
                 lambdaQueryWrapper.like(AgileDroolsSceneLogger::getSceneName, agileDroolsSceneLogger.getSceneName());
             }
-            if (AgileStringUtil.isNotEmpty(agileDroolsSceneLogger.getRuleCount())) {
-                lambdaQueryWrapper.eq(AgileDroolsSceneLogger::getRuleCount, agileDroolsSceneLogger.getRuleCount());
-            }
             if (AgileStringUtil.isNotEmpty(agileDroolsSceneLogger.getExecuteParam())) {
                 lambdaQueryWrapper.eq(AgileDroolsSceneLogger::getExecuteParam, agileDroolsSceneLogger.getExecuteParam());
             }

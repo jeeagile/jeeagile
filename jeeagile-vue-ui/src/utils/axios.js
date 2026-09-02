@@ -48,13 +48,11 @@ service.interceptors.response.use(
           window.location.href = '/'
         })
       })
-      // 登录过期：reject Promise，阻止 .then() 回调执行，避免无效数据到达业务层
-      return Promise.reject({ code: res.code, message: res.message || '登录已过期', isLoginExpired: true })
+      return
     } else if (res.code === '1002') {
       Message.error(res.message || '权限不足!')
       window.location.href = '/401'
-      // 权限不足：reject Promise
-      return Promise.reject({ code: res.code, message: res.message || '权限不足', isPermissionDenied: true })
+      return
     } else if (res.code !== '0000' && res.message) {
       // 弹警告信息
       Message.warning(res.message)

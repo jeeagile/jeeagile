@@ -229,7 +229,7 @@ public class AgileDroolsRuleServiceImpl extends AgileBaseServiceImpl<AgileDrools
             AgileKieRule agileKieRule = new AgileKieRule();
             agileKieRule.setContent(agileDroolsRule.getRuleContent());
             agileKieRule.setPath(agileDroolsRule.getId() + ".drl");
-            agileKieTemplate.addOrUpdateKieRule(agileKieRule);
+            agileKieTemplate.addContent(agileKieRule);
         } else {
             agileKieTemplate.removeContent(agileDroolsRule.getId() + ".drl");
         }
