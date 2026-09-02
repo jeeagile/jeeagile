@@ -27,7 +27,18 @@
   import { mapGetters, mapState } from 'vuex'
   import Logo from './Logo'
   import SidebarItem from './SidebarItem'
-  import variables from '@/assets/styles/variables.scss'
+
+  // SCSS 变量硬编码（Vue CLI 5 不支持 :export 导入到 JS）
+  const variables = {
+    menuText: '#bfcbd9',
+    menuActiveText: '#409EFF',
+    subMenuActiveText: '#f4f4f5',
+    menuBg: '#304156',
+    menuHover: '#263445',
+    subMenuBg: '#1f2d3d',
+    subMenuHover: '#001528',
+    sideBarWidth: '220px'
+  }
 
   export default {
     components: { SidebarItem, Logo },

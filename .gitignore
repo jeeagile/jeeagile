@@ -7,3 +7,6 @@ jeeagile-demo
 deploy
 
 jeeagile-protocol-rabbit
+
+application-local.properties
+application-prod.properties
