@@ -39,7 +39,7 @@ public class AgileDroolsUtilTest  {
         agileKieBase.setPackages(packagesOne);
         agileKieBase.setDefault(true);
         List<AgileKieRule> kieRuleList = new ArrayList<>();
-        List<File> ruleFileList = AgileDroolsUtil.loadRuleFile("F:\\jeeagile\\jeeagile-plugin\\jeeagile-plugin-drools\\src\\test\\resources\\rules\\one");
+        List<File> ruleFileList = AgileDroolsUtil.loadRuleFile("classpath:rules/one/*");
         for (File file : ruleFileList) {
             AgileKieRule agileKieRule = new AgileKieRule();
             agileKieRule.setContent(AgileDroolsUtil.loadFileContent(file, "utf-8"));
@@ -71,9 +71,9 @@ public class AgileDroolsUtilTest  {
 
         AgileKieRule agileKieRule = new AgileKieRule();
         agileKieRule.setName("test.drl");
-        agileKieRule.setPath("F:\\jeeagile\\jeeagile-plugin\\jeeagile-plugin-drools\\src\\test\\resources\\rules\\one\\test.drl");
+        agileKieRule.setPath("classpath:rules/one/test.drl");
         agileKieRule.setContent("package com.jeeagile.drools.test1\n" +
-                "rule \"测试1\"\n" +
+                "rule \"测试1_new\"\n" +
                 "    when\n" +
                 "       \n" +
                 "    then\n" +

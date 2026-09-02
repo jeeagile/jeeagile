@@ -14,7 +14,7 @@ const port = process.env.port || process.env.npm_config_port || 80 // 端口
 // vue.config.js 配置说明
 module.exports = {
   // 应用部署地址。
-  publicPath: process.env.NODE_ENV === 'production' ? process.env.BASE_URL : '/',
+  publicPath: './',
   // 输出目录
   outputDir: 'dist',
   // 静态资源目录
