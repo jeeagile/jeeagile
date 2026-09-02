@@ -5,7 +5,7 @@
       <el-button size="mini" type="primary" @click="openValueInfo()">新增值</el-button>
     </p>
     <el-table :data="valueList.slice((pageInfo.currentPage - 1) * pageInfo.pageSize, pageInfo.currentPage * pageInfo.pageSize)" size="mini" border>
-      <el-table-column label="值" align="center" min-width="150px" prop="value" show-overflow-tooltip/>
+      <el-table-column label="值" align="center" min-width="180px" prop="value" show-overflow-tooltip/>
       <el-table-column label="操作" align="center">
         <template slot-scope="{ row, $index }">
           <el-button size="mini" type="text" @click="editValueInfo(row, $index)">编辑</el-button>

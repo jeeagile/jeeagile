@@ -25,11 +25,9 @@ import net.sf.jsqlparser.expression.operators.conditional.OrExpression;
 import net.sf.jsqlparser.expression.operators.relational.EqualsTo;
 import net.sf.jsqlparser.expression.operators.relational.ExpressionList;
 import net.sf.jsqlparser.expression.operators.relational.InExpression;
-import net.sf.jsqlparser.expression.operators.relational.ItemsList;
 import net.sf.jsqlparser.schema.Column;
 import net.sf.jsqlparser.statement.select.PlainSelect;
 import net.sf.jsqlparser.statement.select.Select;
-import net.sf.jsqlparser.statement.select.SelectBody;
 import net.sf.jsqlparser.statement.select.SetOperationList;
 import org.apache.ibatis.executor.Executor;
 import org.apache.ibatis.mapping.BoundSql;
@@ -60,13 +58,12 @@ public class AgileDataScopeInterceptor extends AgileSqlParserSupport implements 
 
     @Override
     protected void processSelect(Select select, int index, String sql, Object obj, Object parameter) {
-        SelectBody selectBody = select.getSelectBody();
-        if (selectBody instanceof PlainSelect) {
-            this.setWhere((PlainSelect) selectBody, (String) obj, parameter);
-        } else if (selectBody instanceof SetOperationList) {
-            SetOperationList setOperationList = (SetOperationList) selectBody;
-            List<SelectBody> selectBodyList = setOperationList.getSelects();
-            selectBodyList.forEach(s -> this.setWhere((PlainSelect) s, (String) obj, parameter));
+        if (select.getSelectBody() instanceof PlainSelect) {
+            this.setWhere((PlainSelect) select.getSelectBody(), (String) obj, parameter);
+        } else if (select.getSelectBody() instanceof SetOperationList) {
+            SetOperationList setOperationList = (SetOperationList) select.getSelectBody();
+            List<Select> selectList = setOperationList.getSelects();
+            selectList.forEach(s -> this.processSelect(s, index, sql, obj, parameter));
         }
     }
 
@@ -118,8 +115,8 @@ public class AgileDataScopeInterceptor extends AgileSqlParserSupport implements 
                     || dataScopeList.contains(AgileDataScope.DEPT_AND_CHILD)
                     || dataScopeList.contains(AgileDataScope.CUSTOM)) {
                 Set<String> deptList = getUserDeptList(agileUserDetailsService, agileBaseUser, dataScopeList);
-                ItemsList itemsList = new ExpressionList(deptList.stream().map(StringValue::new).collect(Collectors.toList()));
-                deptCondition = new InExpression(new Column(agileDataScopeProperty.getDeptColumn().getDotAliasName()), itemsList);
+                ExpressionList expressionList = new ExpressionList(deptList.stream().map(StringValue::new).collect(Collectors.toList()));
+                deptCondition = new InExpression(new Column(agileDataScopeProperty.getDeptColumn().getDotAliasName()), expressionList);
             }
             EqualsTo userCondition = null;
             if (dataScopeList.contains(AgileDataScope.SELF)) {

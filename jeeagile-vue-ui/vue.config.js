@@ -13,8 +13,9 @@ const port = process.env.port || process.env.npm_config_port || 80 // 端口
 
 // vue.config.js 配置说明
 module.exports = {
-  // 应用部署地址。
-  publicPath: './',
+  // 应用部署地址。开发环境使用绝对路径 '/' 确保 chunk 从服务器根路径加载；
+  // 生产环境使用相对路径 './' 支持子路径部署和直接打开 HTML 文件。
+  publicPath: process.env.NODE_ENV === 'development' ? '/' : './',
   // 输出目录
   outputDir: 'dist',
   // 静态资源目录

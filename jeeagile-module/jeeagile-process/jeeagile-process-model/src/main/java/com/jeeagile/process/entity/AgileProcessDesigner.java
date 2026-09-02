@@ -64,7 +64,7 @@ public class AgileProcessDesigner extends AgileBaseTenantModel<AgileProcessDesig
     /**
      * 流程部署时间
      */
-    @TableField(updateStrategy = FieldStrategy.IGNORED)
+    @TableField(updateStrategy = FieldStrategy.NEVER)
     private Date deploymentTime;
     /**
      * 备注

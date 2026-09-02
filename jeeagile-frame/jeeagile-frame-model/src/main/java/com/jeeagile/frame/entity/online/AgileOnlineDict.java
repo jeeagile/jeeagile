@@ -37,66 +37,66 @@ public class AgileOnlineDict extends AgileBaseTenantModel<AgileOnlineDict> {
      */
     @ApiModelProperty("系统字典类型")
     @Size(max = 50, message = "系统字典类型最大长度为50！")
-    @TableField(updateStrategy = FieldStrategy.IGNORED)
+    @TableField(updateStrategy = FieldStrategy.NEVER)
     private String systemDictType;
     /**
      * 字典表名称
      */
     @ApiModelProperty("字典表名称")
     @Size(max = 50, message = "表类型最大长度为50！")
-    @TableField(updateStrategy = FieldStrategy.IGNORED)
+    @TableField(updateStrategy = FieldStrategy.NEVER)
     private String tableName;
     /**
      * 字典表树形标识
      */
     @ApiModelProperty("字典树形标识")
-    @TableField(updateStrategy = FieldStrategy.IGNORED)
+    @TableField(updateStrategy = FieldStrategy.NEVER)
     private String treeFlag;
     /**
      * 字典表父字段名称
      */
     @ApiModelProperty("字典表父字段名称")
     @Size(max = 50, message = "字典表父字段名称最大长度为50！")
-    @TableField(updateStrategy = FieldStrategy.IGNORED)
+    @TableField(updateStrategy = FieldStrategy.NEVER)
     private String parentKeyColumnName;
     /**
      * 字典表键字段名称
      */
     @ApiModelProperty("字典表键字段名称")
     @Size(max = 50, message = "字典表键字段名称最大长度为50！")
-    @TableField(updateStrategy = FieldStrategy.IGNORED)
+    @TableField(updateStrategy = FieldStrategy.NEVER)
     private String keyColumnName;
     /**
      * 字典值字段名称
      */
     @ApiModelProperty("字典值字段名称")
     @Size(max = 50, message = "字典值字段名称最大长度为50！")
-    @TableField(updateStrategy = FieldStrategy.IGNORED)
+    @TableField(updateStrategy = FieldStrategy.NEVER)
     private String valueColumnName;
     /**
      * 字典标签字段名称
      */
     @ApiModelProperty("字典标签字段名称")
     @Size(max = 50, message = "字典标签字段名称最大长度为50！")
-    @TableField(updateStrategy = FieldStrategy.IGNORED)
+    @TableField(updateStrategy = FieldStrategy.NEVER)
     private String labelColumnName;
     /**
      * 字典数据JSON
      */
     @ApiModelProperty("字典数据JSON")
-    @TableField(updateStrategy = FieldStrategy.IGNORED)
+    @TableField(updateStrategy = FieldStrategy.NEVER)
     private String dictDataJson;
     /**
      * 字典参数JSON
      */
     @ApiModelProperty("字典参数JSON")
-    @TableField(updateStrategy = FieldStrategy.IGNORED)
+    @TableField(updateStrategy = FieldStrategy.NEVER)
     private String dictParamJson;
     /**
      * 字典过滤JSON
      */
     @ApiModelProperty("字典过滤JSON")
-    @TableField(updateStrategy = FieldStrategy.IGNORED)
+    @TableField(updateStrategy = FieldStrategy.NEVER)
     private String dictFilterJson;
     /**
      * 备注

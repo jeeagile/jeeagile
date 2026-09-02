@@ -101,11 +101,11 @@ public class AgileSysMenu extends AgileBaseTenantTreeModel<AgileSysMenu> {
      * 在线表单页面ID
      */
     @ApiModelProperty("在线表单页面ID")
-    @TableField(updateStrategy = FieldStrategy.IGNORED)
+    @TableField(updateStrategy = FieldStrategy.NEVER)
     private String pageId;
 
     @ApiModelProperty("流程ID")
-    @TableField(updateStrategy = FieldStrategy.IGNORED)
+    @TableField(updateStrategy = FieldStrategy.NEVER)
     private String processId;
     /**
      * 备注信息

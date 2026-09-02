@@ -18,6 +18,13 @@ import java.util.List;
  */
 @AgileMapper
 public interface AgileSysUserMapper extends AgileBaseMapper<AgileSysUser> {
+    /**
+     * 分页查询（带数据权限）
+     * 参考 BaseMapper 的 default 实现，通过 selectList 实现分页
+     */
     @AgileDataScope
-    <P extends IPage<AgileSysUser>> P selectPage(P page, @Param("ew") Wrapper<AgileSysUser> queryWrapper);
+    default <P extends IPage<AgileSysUser>> P selectPage(P page, @Param("ew") Wrapper<AgileSysUser> queryWrapper) {
+        page.setRecords(selectList(page, queryWrapper));
+        return page;
+    }
 }

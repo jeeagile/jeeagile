@@ -44,6 +44,12 @@
             <artifactId>lombok</artifactId>
         </dependency>
 
+        <!-- MyBatis-Plus JSQLParser for SQL parsing (data scope & tenant isolation) -->
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-jsqlparser-4.9</artifactId>
+        </dependency>
+
     </dependencies>
 
 </project>
