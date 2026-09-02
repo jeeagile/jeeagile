@@ -270,7 +270,7 @@
           return changeDroolsRuleStatus(data)
         }).then(() => {
           this.messageSuccess(text + '成功')
-        }).catch(function () {
+        }).catch(() => {
           row.ruleStatus = row.ruleStatus === this.AgileSwitchStatus.DISABLE ? this.AgileSwitchStatus.ENABLE : this.AgileSwitchStatus.DISABLE
         })
       },

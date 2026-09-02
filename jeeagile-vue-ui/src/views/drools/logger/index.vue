@@ -22,7 +22,7 @@
     </el-form>
 
     <el-row :gutter="10" class="mb8">
-      <right-toolbar :showSearch.sync="showSearch" @queryTable="getLoggerList"></right-toolbar>
+      <right-toolbar :showSearch.sync="showSearch" @queryTable="getDroolsLoggerList"></right-toolbar>
     </el-row>
 
     <el-table v-loading="loading" :data="loggerList">

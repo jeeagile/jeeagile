@@ -229,7 +229,7 @@
           this.title = '修改场景'
         })
       },
-      // 角色状态修改
+      // 场景状态修改
       handleStatusChange(row) {
         let text = this.AgileSwitchStatus.getLabel(row.sceneStatus)
         this.$confirm('确认要' + text + '"' + row.sceneName + '"场景吗?', '警告', {
@@ -241,7 +241,7 @@
           return changeDroolsSceneStatus(data)
         }).then(() => {
           this.messageSuccess(text + '成功')
-        }).catch(function () {
+        }).catch(() => {
           row.sceneStatus = row.sceneStatus === this.AgileSwitchStatus.DISABLE ? this.AgileSwitchStatus.ENABLE : this.AgileSwitchStatus.DISABLE
         })
       },

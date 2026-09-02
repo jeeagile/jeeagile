@@ -264,9 +264,8 @@
             </el-form-item>
           </el-form>
         </el-row>
-        <el-row>
-          <el-scrollbar style="height:310px;" wrap-style="overflow-x:hidden;">
-            <el-col :span="8">
+        <el-row :gutter="10">
+          <el-col :span="8">
               <el-card class="box-card">
                 <div slot="header" class="clearfix">
                   <span style="font-weight: bold;color: #666;font-size: 15px">执行总次数/日</span>
@@ -332,8 +331,7 @@
                 </div>
               </el-card>
             </el-col>
-          </el-scrollbar>
-        </el-row>
+          </el-row>
       </el-tab-pane>
     </el-tabs>
   </div>
@@ -557,7 +555,6 @@
 <style lang='scss'>
   .scene-execute-container {
     padding: 20px;
-    height: calc(100vh - 120px);
 
     .scene-execute-left {
       overflow: hidden;

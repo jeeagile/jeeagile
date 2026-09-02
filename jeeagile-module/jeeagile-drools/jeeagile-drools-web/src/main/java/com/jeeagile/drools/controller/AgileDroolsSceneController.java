@@ -14,6 +14,7 @@ import com.jeeagile.drools.service.IAgileDroolsSceneService;
 import com.jeeagile.frame.support.resolver.annotation.SingleRequestBody;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import io.swagger.annotations.ApiParam;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
@@ -50,10 +51,10 @@ public class AgileDroolsSceneController extends AgileCrudController<IAgileDrools
 
     @ResponseBody
     @AgileRequiresGuest
-    @PostMapping(value = "/execute")
+    @PostMapping(value = "/execute/{sceneCode}")
     @ApiOperation(value = "场景规则执行", notes = "场景规则执行")
     @AgileLogger(notes = "场景规则执行", type = AgileOperateType.UPDATE)
-    public AgileResult<Object> execute(@PathVariable String sceneCode, @RequestBody Map paramData) {
+    public AgileResult<Object> execute(@ApiParam(value = "场景编码", required = true) @PathVariable String sceneCode, @RequestBody Map paramData) {
         return AgileResult.success(this.agileService.execute(sceneCode, paramData));
     }
 }

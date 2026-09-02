@@ -274,7 +274,7 @@
           return changeDroolsModelStatus(data)
         }).then(() => {
           this.messageSuccess(text + '成功')
-        }).catch(function () {
+        }).catch(() => {
           row.modelStatus = row.modelStatus === this.AgileSwitchStatus.DISABLE ? this.AgileSwitchStatus.ENABLE : this.AgileSwitchStatus.DISABLE
         })
       }

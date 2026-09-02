@@ -164,6 +164,7 @@ public class AgileDroolsSceneServiceImpl extends AgileBaseServiceImpl<AgileDrool
         AgileDroolsSceneLogger agileDroolsSceneLogger = new AgileDroolsSceneLogger();
         agileDroolsSceneLogger.setId(AgileStringUtil.getUuid());
         agileDroolsSceneLogger.setStartTime(new Date());
+        agileDroolsSceneLogger.setSceneCode(sceneCode);
         AgileDroolsAgendaEventListener agendaEventListener = new AgileDroolsAgendaEventListener(agileDroolsSceneLogger.getId());
         try {
             LambdaQueryWrapper<AgileDroolsScene> lambdaQueryWrapper = new LambdaQueryWrapper<>();
@@ -225,11 +226,15 @@ public class AgileDroolsSceneServiceImpl extends AgileBaseServiceImpl<AgileDrool
             agileDroolsSceneLogger.setEndTime(new Date());
             long executeTime = agileDroolsSceneLogger.getEndTime().getTime() - agileDroolsSceneLogger.getStartTime().getTime();
             agileDroolsSceneLogger.setExecuteTime(executeTime);
-            List<AgileDroolsRuleLogger> loggerRuleList = new ArrayList<>();
-            if (AgileStringUtil.isNotEmpty(agendaEventListener.getLoggerRuleMap())) {
-                loggerRuleList.addAll(agendaEventListener.getLoggerRuleMap().values());
+            // 只有当日志的必要字段都设置后才保存（避免场景未找到时验证失败）
+            if (AgileStringUtil.isNotEmpty(agileDroolsSceneLogger.getSceneId())
+                    && AgileStringUtil.isNotEmpty(agileDroolsSceneLogger.getSceneName())) {
+                List<AgileDroolsRuleLogger> loggerRuleList = new ArrayList<>();
+                if (AgileStringUtil.isNotEmpty(agendaEventListener.getLoggerRuleMap())) {
+                    loggerRuleList.addAll(agendaEventListener.getLoggerRuleMap().values());
+                }
+                this.asyncSaveAgileDroolsLogger(agileDroolsSceneLogger, loggerRuleList);
             }
-            this.asyncSaveAgileDroolsLogger(agileDroolsSceneLogger, loggerRuleList);
         }
     }
 

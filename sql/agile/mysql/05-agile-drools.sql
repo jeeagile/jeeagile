@@ -126,7 +126,7 @@ CREATE TABLE agile_drools_scene_logger (
     rule_count INT DEFAULT NULL COMMENT '执行规则个数',
     execute_param text COMMENT '执行参数',
     execute_result text COMMENT '执行结果',
-    execute_status varchar(1) NOT NULL COMMENT '执行状态（0：失败 1：成功）',
+    execute_status varchar(1) NOT NULL COMMENT '执行状态（0：成功 1：失败）',
     start_time datetime DEFAULT NULL COMMENT '开发时间',
     end_time datetime DEFAULT NULL COMMENT '结束时间',
     execute_time decimal(10,0) NOT NULL COMMENT '执行时间(毫秒)',
