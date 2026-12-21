@@ -119,6 +119,7 @@ jeeagile
 │  ├─jeeagile-generator      代码生成模块
 │  ├─jeeagile-quartz         定时任务管理模块
 │  ├─jeeagile-process        工作流模块
+│  ├─jeeagile-drools         规则引擎
 │  └─jeeagile-demo           示例模块
 │  
 ├─jeeagile-plugin            框架第三方插件支持
@@ -131,15 +132,12 @@ jeeagile
 │  ├─jeeagile-security-shiro Apache Shiro集成
 │  └─jeeagile-security-boot  Spring Security集成
 │  
-├─jeeagile-protocol          分布式协议支持
-│  └─jeeagile-protocol-dubbo Dubbo协议集成
+├─jeeagile-protocol           分布式协议支持
+│  └─jeeagile-protocol-dubbo  Dubbo协议集成
+│  └─jeeagile-protocol-rabbit rabbitMq协议集成
 │  
 └─jeeagile-vue-ui            前端UI模块
 ```
-
-## 特别说明
-
-出于各种原因，暂不上传 RabbitMQ 插件代码，如有需要可联系作者（QQ:190912896）。
 
 ## 特别鸣谢
 
