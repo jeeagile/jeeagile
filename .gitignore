@@ -11,3 +11,5 @@ application-local.properties
 application-prod.properties
 
 jeeagile-ai-python/
+
+doc/
