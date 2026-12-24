@@ -1,0 +1,18 @@
+#!/usr/bin/expect -f
+# 通过密码登录服务器执行一条远程命令
+# 环境变量: DEPLOY_HOST(默认 121.196.157.216) / DEPLOY_PASS(默认 JeeAgile@2021)
+# 用法: ssh.exp "远程命令或脚本"
+set timeout 3600
+set host "121.196.157.216"
+if {[info exists env(DEPLOY_HOST)]} { set host $env(DEPLOY_HOST) }
+set pass "JeeAgile@2021"
+if {[info exists env(DEPLOY_PASS)]} { set pass $env(DEPLOY_PASS) }
+set cmd [lindex $argv 0]
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null root@$host $cmd
+expect {
+    "password:" { send "$pass\r"; exp_continue }
+    "(yes/no)?" { send "yes\r"; exp_continue }
+    eof
+}
+catch wait result
+exit [lindex $result 3]

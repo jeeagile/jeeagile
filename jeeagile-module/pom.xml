@@ -17,5 +17,6 @@
         <module>jeeagile-generator</module>
         <module>jeeagile-process</module>
         <module>jeeagile-drools</module>
+        <module>jeeagile-ai</module>
     </modules>
 </project>

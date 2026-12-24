@@ -1,12 +1,13 @@
 package com.jeeagile.core.util;
 
-import com.alibaba.fastjson.JSONObject;
+import org.lionsoul.ip2region.xdb.Searcher;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.http.client.SimpleClientHttpRequestFactory;
+import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Component;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.util.StreamUtils;
 
+import java.io.InputStream;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Pattern;
@@ -19,15 +20,12 @@ import java.util.regex.Pattern;
 @Component
 public class AgileNetUtil {
     private static final Logger log = LoggerFactory.getLogger(AgileNetUtil.class);
-    //http://ip.aliyun.com/outGetIpInfo?&accessKey=alibaba-inc
-    //http://whois.pconline.com.cn/ipJson.jsp
-    public static final String IP_URL = "https://ip.aliyun.com/service/getIpInfo.php?";
+    // 离线IP归属地库（ip2region.xdb），随jar包作为资源文件打包
+    private static final String IP_DB_PATH = "ipdb/ip2region.xdb";
     public static final String UNKNOWN_IP = "XX XX";
     public static final String INNER_IP = "内网IP";
 
-    // 归属地查询使用固定超时，避免外部服务无响应时长时间占用调用线程
-    private static final RestTemplate REST_TEMPLATE = createRestTemplate();
-    // 同一IP的归属地不会变化，查询结果缓存复用，避免重复外呼
+    // 同一IP的归属地不会变化，查询结果缓存复用，避免重复查询
     private static final Map<String, AddressCache> ADDRESS_CACHE = new ConcurrentHashMap<>();
     private static final int ADDRESS_CACHE_MAX_SIZE = 4096;
     private static final long ADDRESS_EXPIRE_MILLIS = 24 * 60 * 60 * 1000L;
@@ -39,13 +37,6 @@ public class AgileNetUtil {
                     + "|172\\.(1[6-9]|2\\d|3[01])\\.\\d{1,3}\\.\\d{1,3}"
                     + "|192\\.168\\.\\d{1,3}\\.\\d{1,3}"
                     + "|localhost|::1|0:0:0:0:0:0:0:1)$", Pattern.CASE_INSENSITIVE);
-
-    private static RestTemplate createRestTemplate() {
-        SimpleClientHttpRequestFactory requestFactory = new SimpleClientHttpRequestFactory();
-        requestFactory.setConnectTimeout(1000);
-        requestFactory.setReadTimeout(2000);
-        return new RestTemplate(requestFactory);
-    }
 
     /**
      * 获取IP地址归属地区
@@ -73,7 +64,7 @@ public class AgileNetUtil {
     }
 
     /**
-     * 请求外部服务查询IP归属地
+     * 基于离线IP库查询IP归属地
      *
      * @param ip
      * @return
@@ -82,28 +73,85 @@ public class AgileNetUtil {
         if (!AgileUtil.isAddressEnabled()) {
             return UNKNOWN_IP;
         }
+        Searcher searcher = SearcherHolder.SEARCHER;
+        if (searcher == null) {
+            return UNKNOWN_IP;
+        }
         try {
-            String rtnStr = REST_TEMPLATE.getForObject(IP_URL + "ip=" + ip, String.class);
-            JSONObject rtnObj = JSONObject.parseObject(rtnStr);
-            if (rtnObj != null && "0".equals(rtnObj.getString("code"))) {
-                JSONObject dataObj = rtnObj.getJSONObject("data");
-                if (dataObj != null) {
-                    String country = dataObj.getString("country");
-                    String region = AgileStringUtil.killNull(dataObj.getString("region")).replace("XX", "");
-                    String city = AgileStringUtil.killNull(dataObj.getString("city")).replace("XX", "");
-                    if ("中国".equals(country)) {
-                        if (AgileStringUtil.isEmpty(region) && AgileStringUtil.isEmpty(city)) {
-                            return country;
-                        }
-                        return String.format("%s %s", region, city);
-                    }
-                    return String.format("%s %s", country, region);
-                }
+            String region;
+            // ip2region的Searcher非线程安全实现，此处串行查询（查询结果已缓存，并发很低）
+            synchronized (searcher) {
+                region = searcher.search(ip);
             }
+            return formatRegion(region);
         } catch (Exception e) {
             log.warn("获取IP[{}]地理位置异常：{}", ip, e.getMessage());
         }
         return UNKNOWN_IP;
+    }
+
+    /**
+     * 解析ip2region区域信息（格式：国家|区域|省份|城市|isp）
+     *
+     * @param region
+     * @return
+     */
+    private static String formatRegion(String region) {
+        if (AgileStringUtil.isEmpty(region)) {
+            return UNKNOWN_IP;
+        }
+        String[] parts = region.split("\\|", -1);
+        String country = getRegionPart(parts, 0);
+        String province = getRegionPart(parts, 2);
+        String city = getRegionPart(parts, 3);
+        if (AgileStringUtil.isEmpty(country)) {
+            return UNKNOWN_IP;
+        }
+        if ("中国".equals(country)) {
+            if (AgileStringUtil.isEmpty(province) && AgileStringUtil.isEmpty(city)) {
+                return country;
+            }
+            return joinNotEmpty(province, city);
+        }
+        if (AgileStringUtil.isEmpty(province)) {
+            return country;
+        }
+        return country + " " + province;
+    }
+
+    /**
+     * 获取区域信息中的指定字段，"0"视为空
+     *
+     * @param parts
+     * @param index
+     * @return
+     */
+    private static String getRegionPart(String[] parts, int index) {
+        if (index >= parts.length) {
+            return "";
+        }
+        String part = AgileStringUtil.killNull(parts[index]).trim();
+        return "0".equals(part) ? "" : part;
+    }
+
+    /**
+     * 用空格拼接非空字符串
+     *
+     * @param values
+     * @return
+     */
+    private static String joinNotEmpty(String... values) {
+        StringBuilder builder = new StringBuilder();
+        for (String value : values) {
+            if (AgileStringUtil.isEmpty(value)) {
+                continue;
+            }
+            if (builder.length() > 0) {
+                builder.append(" ");
+            }
+            builder.append(value);
+        }
+        return builder.toString();
     }
 
     /**
@@ -117,6 +165,23 @@ public class AgileNetUtil {
             return true;
         }
         return INNER_IP_PATTERN.matcher(ip.trim()).matches();
+    }
+
+    /**
+     * 离线IP库查询器懒加载持有器
+     */
+    private static class SearcherHolder {
+        private static final Searcher SEARCHER = initSearcher();
+
+        private static Searcher initSearcher() {
+            try (InputStream inputStream = new ClassPathResource(IP_DB_PATH).getInputStream()) {
+                byte[] content = StreamUtils.copyToByteArray(inputStream);
+                return Searcher.newWithBuffer(content);
+            } catch (Exception e) {
+                log.error("加载离线IP归属地库[{}]失败：{}", IP_DB_PATH, e.getMessage());
+                return null;
+            }
+        }
     }
 
     /**

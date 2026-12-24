@@ -1,0 +1,16 @@
+#!/usr/bin/expect -f
+# 用密码执行一条 scp 命令（整条命令作为参数传入）
+# 环境变量: DEPLOY_PASS(默认 JeeAgile@2021)
+# 用法: scp.exp "scp -o StrictHostKeyChecking=no 本地文件... root@host:/tmp/"
+set timeout 3600
+set pass "JeeAgile@2021"
+if {[info exists env(DEPLOY_PASS)]} { set pass $env(DEPLOY_PASS) }
+set cmd [lindex $argv 0]
+eval spawn $cmd
+expect {
+    "password:" { send "$pass\r"; exp_continue }
+    "(yes/no)?" { send "yes\r"; exp_continue }
+    eof
+}
+catch wait result
+exit [lindex $result 3]

@@ -61,6 +61,7 @@
         <hessian.version>4.0.66</hessian.version>
         <oshi.version>6.9.1</oshi.version>
         <kaptcha.version>2.3.2</kaptcha.version>
+        <ip2region.version>2.7.0</ip2region.version>
         <junit.version>4.13.2</junit.version>
 
         <drools.version>7.74.1.Final</drools.version>
@@ -175,6 +176,12 @@
                 <groupId>eu.bitwalker</groupId>
                 <artifactId>UserAgentUtils</artifactId>
                 <version>${UserAgentUtils.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.lionsoul</groupId>
+                <artifactId>ip2region</artifactId>
+                <version>${ip2region.version}</version>
             </dependency>
 
             <dependency>
@@ -450,6 +457,30 @@
             <dependency>
                 <groupId>com.jeeagile</groupId>
                 <artifactId>jeeagile-drools-web</artifactId>
+                <version>${jeeagile.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.jeeagile</groupId>
+                <artifactId>jeeagile-ai-api</artifactId>
+                <version>${jeeagile.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.jeeagile</groupId>
+                <artifactId>jeeagile-ai-model</artifactId>
+                <version>${jeeagile.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.jeeagile</groupId>
+                <artifactId>jeeagile-ai-service</artifactId>
+                <version>${jeeagile.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.jeeagile</groupId>
+                <artifactId>jeeagile-ai-web</artifactId>
                 <version>${jeeagile.version}</version>
             </dependency>
 
