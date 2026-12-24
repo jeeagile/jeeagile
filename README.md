@@ -203,8 +203,6 @@ jeeagile
 │ 
 ├─jeeagile-vue3-ui            前端UI模块（Vue3，主推）
 │ 
-├─jeeagile-ai-python          AI 平台数据面（Python FastAPI 服务）
-│ 
 ├─doc/部署                    部署文档与一键部署脚本
 │ 
 └─sql                         数据库初始化脚本
