@@ -13,3 +13,5 @@ application-prod.properties
 jeeagile-ai-python/
 
 doc/
+
+.qoder/
