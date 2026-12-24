@@ -1,0 +1,5 @@
+<?xml version="1.0" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="200" height="200">
+  <path fill="currentColor" d="M512 128L592 400L864 480L592 560L512 832L432 560L160 480L432 400L512 128Z"></path>
+  <path fill="currentColor" d="M800 640L830 730L920 760L830 790L800 880L770 790L680 760L770 730L800 640Z"></path>
+</svg>

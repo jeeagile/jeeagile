@@ -70,6 +70,12 @@ export default defineConfig(({ mode }) => {
           changeOrigin: true,
           cookiePathRewrite: '/',
           rewrite: (p) => p.replace(new RegExp('^' + escapeRegExp(env.VITE_APP_BASE_API)), env.VITE_APP_BASE_URL || '/')
+        },
+        // AI 平台（Python FastAPI）：/dev-ai-api/xxx -> {target}/api/v1/xxx
+        [env.VITE_APP_AI_API]: {
+          target: env.VITE_APP_AI_PROXY_TARGET || 'http://127.0.0.1:8100',
+          changeOrigin: true,
+          rewrite: (p) => p.replace(new RegExp('^' + escapeRegExp(env.VITE_APP_AI_API)), '/api/v1')
         }
       }
     },

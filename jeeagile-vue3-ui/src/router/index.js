@@ -173,6 +173,25 @@ export const agileRouter = [
         meta: { title: '规则场景执行' }
       }
     ]
+  },
+  {
+    path: '/ai',
+    component: Layout,
+    hidden: true,
+    children: [
+      {
+        path: 'knowledge/document/:knowledgeId(.*)',
+        component: () => import('@/views/ai/document/index'),
+        name: 'AiDocument',
+        meta: { title: '文档管理' }
+      },
+      {
+        path: 'workflow/designer/:workflowId(.*)',
+        component: () => import('@/views/ai/workflow/designer'),
+        name: 'AiWorkflowDesigner',
+        meta: { title: '工作流设计' }
+      }
+    ]
   }
 ]
 

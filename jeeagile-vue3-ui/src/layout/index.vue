@@ -11,11 +11,13 @@
       <right-panel v-if="showSettings">
         <settings/>
       </right-panel>
+      <ai-assistant/>
     </div>
   </div>
 </template>
 
 <script>
+  import AiAssistant from '@/components/AiAssistant'
   import RightPanel from '@/components/RightPanel'
   import AppMain from './AppMain'
   import Navbar from './Navbar'
@@ -28,6 +30,7 @@
   export default {
     name: 'Layout',
     components: {
+      AiAssistant,
       AppMain,
       Navbar,
       RightPanel,

@@ -287,7 +287,6 @@
       .el-icon-close {
         width: 16px;
         height: 16px;
-        vertical-align: 2px;
         border-radius: 50%;
         text-align: center;
         transition: all .3s cubic-bezier(.645, .045, .355, 1);

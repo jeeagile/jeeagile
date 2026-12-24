@@ -30,6 +30,10 @@
         </dependency>
         <dependency>
             <groupId>com.jeeagile</groupId>
+            <artifactId>jeeagile-ai-web</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.jeeagile</groupId>
             <artifactId>jeeagile-security-shiro</artifactId>
         </dependency>
         <dependency>

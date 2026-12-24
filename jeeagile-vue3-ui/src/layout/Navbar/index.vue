@@ -8,6 +8,20 @@
       <template v-if="device!=='mobile'">
         <search id="header-search" class="right-menu-item" />
 
+        <el-tooltip v-if="canUseAssistant" content="AI 助手" effect="dark" placement="bottom">
+          <div
+            id="ai-assistant-entry"
+            class="right-menu-item hover-effect ai-assistant-entry"
+            role="button"
+            tabindex="0"
+            aria-label="打开 AI 助手"
+            @click="openAssistant"
+            @keydown.enter.prevent="openAssistant"
+          >
+            <el-icon><el-icon-service /></el-icon>
+          </div>
+        </el-tooltip>
+
         <el-tooltip content="源码地址" effect="dark" placement="bottom">
           <agile-git id="AgileGit" class="right-menu-item hover-effect" />
         </el-tooltip>
@@ -49,6 +63,7 @@ import Screenfull from '@/components/Screenfull'
 import SizeSelect from '@/components/SizeSelect'
 import Search from '@/components/HeaderSearch'
 import AgileGit from '@/components/Agile/Git'
+import { openAiAssistant } from '@/utils/aiAssistant'
 
 export default {
   components: {
@@ -63,8 +78,13 @@ export default {
     ...mapGetters([
       'sidebar',
       'device',
-      'userAvatar'
+      'userAvatar',
+      'userPerm'
     ]),
+    canUseAssistant() {
+      const perms = this.userPerm || []
+      return perms.includes('*:*:*') || perms.includes('ai:chat:chat')
+    },
     setting: {
       get() {
         return this.$store.state.settings.showSettings
@@ -78,6 +98,9 @@ export default {
     }
   },
   methods: {
+    openAssistant() {
+      openAiAssistant()
+    },
     toggleSideBar() {
       this.$store.dispatch('app/toggleSideBar')
     },
@@ -151,6 +174,13 @@ export default {
           background: rgba(0, 0, 0, .025)
         }
       }
+    }
+
+    .right-menu-item.ai-assistant-entry {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: top;
+      outline: none;
     }
 
     .avatar-container {

@@ -45,6 +45,7 @@ import * as StaticDictSystem from '@/components/AgileDict/system'
 import * as StaticDictOnline from '@/components/AgileDict/online'
 import * as StaticDictProcess from '@/components/AgileDict/process'
 import * as StaticDictDrools from '@/components/AgileDict/drools'
+import * as StaticDictAi from '@/components/AgileDict/ai'
 
 const app = createApp(App)
 setAppInstance(app)
@@ -99,7 +100,7 @@ globalProperties.messageInfo = function (message) {
 }
 
 // 静态字典实例注册
-;[StaticDictCommon, StaticDictSystem, StaticDictOnline, StaticDictProcess, StaticDictDrools].forEach((dictModule) => {
+;[StaticDictCommon, StaticDictSystem, StaticDictOnline, StaticDictProcess, StaticDictDrools, StaticDictAi].forEach((dictModule) => {
   Object.entries(dictModule).forEach(([name, value]) => {
     if (value instanceof AgileBaseDict) globalProperties[name] = value
   })
