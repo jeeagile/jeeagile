@@ -1,6 +1,6 @@
 <template>
   <el-dropdown trigger="click" @command="handleSetSize">
-    <div>
+    <div class="size-select-trigger">
       <svg-icon class-name="size-icon" icon-class="size"/>
     </div>
     <template #dropdown><el-dropdown-menu>
@@ -52,3 +52,11 @@
 
   }
 </script>
+
+<style scoped>
+  .size-select-trigger {
+    display: flex;
+    align-items: center;
+    height: 100%;
+  }
+</style>

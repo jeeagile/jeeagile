@@ -1,6 +1,6 @@
 <template>
   <div class="app-container">
-    <el-form v-show="showSearch" ref="queryForm" :model="queryParam" :inline="true" label-width="80px">
+    <el-form v-show="showSearch" ref="queryForm" :model="queryParam" :inline="true" label-width="100px">
       <el-form-item label="智能体名称" prop="agentName">
         <el-input
           v-model="queryParam.queryCond.agentName" placeholder="请输入智能体名称" clearable size="small"

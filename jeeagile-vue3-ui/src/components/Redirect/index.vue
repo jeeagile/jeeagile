@@ -5,8 +5,8 @@
       const { path } = params
       this.$router.replace({ path: '/' + path, query }).catch(() => {})
     },
-    render: function (h) {
-      return h()
+    render() {
+      return null
     }
   }
 </script>

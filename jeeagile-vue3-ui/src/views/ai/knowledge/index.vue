@@ -1,6 +1,6 @@
 <template>
   <div class="app-container">
-    <el-form v-show="showSearch" ref="queryForm" :model="queryParam" :inline="true" label-width="80px">
+    <el-form v-show="showSearch" ref="queryForm" :model="queryParam" :inline="true" label-width="100px">
       <el-form-item label="知识库名称" prop="kbName">
         <el-input
           v-model="queryParam.queryCond.kbName" placeholder="请输入知识库名称" clearable size="small"
