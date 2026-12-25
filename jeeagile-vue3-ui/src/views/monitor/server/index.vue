@@ -5,7 +5,7 @@
         <template #header><div class="clearfix">
           <span style="font-weight: bold;color: #666;font-size: 15px">服务器状态</span>
         </div></template>
-        <div>
+        <el-row>
           <el-col :xs="24" :sm="24" :md="6" :lg="6" :xl="6" style="margin-bottom: 10px">
             <div class="title">CPU使用率</div>
             <el-tooltip placement="top-end">
@@ -91,7 +91,7 @@
             </div>
             <div class="footer">{{ data.diskInfo.used }} / {{ data.diskInfo.total }}</div>
           </el-col>
-        </div>
+        </el-row>
       </el-card>
       <el-card class="box-card">
         <template #header><div>
