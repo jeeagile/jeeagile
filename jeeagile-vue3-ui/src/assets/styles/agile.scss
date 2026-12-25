@@ -100,6 +100,24 @@
 	position: absolute;
 }
 
+/* 分页列表页（.app-container 直接挂载分页组件）：固定页面高度（100vh - 顶栏 50px - 标签栏 34px - app-main 上内边距 84px），
+   表格占满剩余高度并在内部滚动，分页始终固定在底部 */
+.app-container:has(> .pagination-container) {
+	height: calc(100vh - 168px);
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+
+	> * {
+		flex-shrink: 0;
+	}
+
+	> .el-table {
+		flex: 1;
+		min-height: 0;
+	}
+}
+
 .el-tree-node__content > .el-checkbox {
 	margin-right: 8px;
 }
@@ -252,6 +270,11 @@
 }
 .el-select {
   width: 100%;
+}
+
+/* 查询条件（inline 表单）中的下拉框统一宽度，避免全局 width:100% 在 inline 表单内塌缩 */
+.el-form--inline .el-select {
+  width: 240px;
 }
 
 .el-input {

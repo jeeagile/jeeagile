@@ -10,8 +10,7 @@
                   style="width: 240px" @keyup.enter="handleQuery"/>
       </el-form-item>
       <el-form-item label="状态" prop="roleStatus">
-        <el-select v-model="queryParam.queryCond.roleStatus" placeholder="角色状态" clearable size="small"
-                   style="width: 240px">
+        <el-select v-model="queryParam.queryCond.roleStatus" placeholder="角色状态" clearable size="small">
           <el-option v-for="item in AgileSwitchStatus.getList()" :key="item.value"
                      :label="item.label" :value="item.value"/>
         </el-select>

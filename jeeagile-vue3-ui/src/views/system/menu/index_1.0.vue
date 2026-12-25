@@ -105,8 +105,8 @@
           </el-col>
         </el-row>
         <el-row>
-          <el-col :span="12">
-            <el-form-item v-if="form.menuType != 'F'" label="菜单图标">
+          <el-col v-if="form.menuType != 'F'" :span="12">
+            <el-form-item label="菜单图标">
               <el-popover placement="bottom-start" width="460" trigger="click" @show="$refs['iconSelect'].reset()">
                 <IconSelect ref="iconSelect" @selected="selectedMenuIcon"/>
                 <template #reference>
@@ -120,8 +120,8 @@
               </el-popover>
             </el-form-item>
           </el-col>
-          <el-col :span="12">
-            <el-form-item v-if="form.menuType == 'C'" label="菜单分类" prop="menuKind">
+          <el-col v-if="form.menuType == 'C'" :span="12">
+            <el-form-item label="菜单分类" prop="menuKind">
               <el-select v-model="form.menuKind" placeholder="菜单分类" @change="onMenuKindChange" clearable>
                 <el-option
                   v-for="option in SysMenuKind.getList()"
@@ -148,8 +148,8 @@
                            @change="onProcessPageChange"/>
             </el-form-item>
           </el-col>
-          <el-col :span="12">
-            <el-form-item v-if="form.menuType != 'F'" label="路由地址" prop="menuPath">
+          <el-col v-if="form.menuType != 'F'" :span="12">
+            <el-form-item label="路由地址" prop="menuPath">
               <el-input v-model="form.menuPath" placeholder="请输入路由地址"/>
             </el-form-item>
           </el-col>
@@ -159,13 +159,13 @@
               <el-input v-model="form.menuComp" placeholder="请输入组件路径"/>
             </el-form-item>
           </el-col>
-          <el-col :span="12">
-            <el-form-item v-if="form.menuType != 'M'" label="权限标识">
+          <el-col v-if="form.menuType != 'M'" :span="12">
+            <el-form-item label="权限标识">
               <el-input v-model="form.menuPerm" placeholder="请权限标识" maxlength="50"/>
             </el-form-item>
           </el-col>
-          <el-col :span="12">
-            <el-form-item v-if="form.menuType != 'F'" label="是否外链">
+          <el-col v-if="form.menuType != 'F'" :span="12">
+            <el-form-item label="是否外链">
               <el-radio-group v-model="form.menuFrame">
                 <el-radio v-for="item in AgileYesNo.getList()" :key="item.value" :value="item.value">
                   {{ item.label }}
@@ -173,8 +173,8 @@
               </el-radio-group>
             </el-form-item>
           </el-col>
-          <el-col :span="12">
-            <el-form-item v-if="form.menuType != 'F'" label="显示状态">
+          <el-col v-if="form.menuType != 'F'" :span="12">
+            <el-form-item label="显示状态">
               <el-radio-group v-model="form.menuVisible">
                 <el-radio v-for="item in AgileShowHide.getList()" :key="item.value" :value="item.value">
                   {{ item.label }}
@@ -182,8 +182,8 @@
               </el-radio-group>
             </el-form-item>
           </el-col>
-          <el-col :span="12">
-            <el-form-item v-if="form.menuType != 'F'" label="菜单状态">
+          <el-col v-if="form.menuType != 'F'" :span="12">
+            <el-form-item label="菜单状态">
               <el-radio-group v-model="form.menuStatus">
                 <el-radio v-for="item in AgileNormalDisable.getList()" :key="item.value" :value="item.value">
                   {{ item.label }}

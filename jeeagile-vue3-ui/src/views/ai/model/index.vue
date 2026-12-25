@@ -4,7 +4,6 @@
       <el-form-item label="供应商" prop="providerId">
         <el-select
           v-model="queryParam.queryCond.providerId" placeholder="请选择供应商" clearable size="small"
-          style="width: 180px"
         >
           <el-option v-for="item in providerOptions" :key="item.id" :label="item.name" :value="item.id"/>
         </el-select>

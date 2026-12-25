@@ -28,9 +28,7 @@
             />
           </el-form-item>
           <el-form-item label="状态" prop="userStatus">
-            <el-select v-model="queryParam.queryCond.userStatus" placeholder="用户状态" clearable size="small"
-                       style="width: 240px"
-            >
+            <el-select v-model="queryParam.queryCond.userStatus" placeholder="用户状态" clearable size="small">
               <el-option v-for="item in AgileNormalDisable.getList()" :key="item.value"
                          :label="item.label" :value="item.value"
               />

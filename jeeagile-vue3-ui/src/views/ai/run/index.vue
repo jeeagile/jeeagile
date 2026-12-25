@@ -4,7 +4,7 @@
       <el-form-item label="工作流" prop="queryCond.workflowId">
         <el-select
           v-model="queryParam.queryCond.workflowId" placeholder="请选择工作流" clearable filterable
-          size="small" style="width: 220px"
+          size="small"
         >
           <el-option
             v-for="item in workflowOptions" :key="item.id"
@@ -15,7 +15,6 @@
       <el-form-item label="运行状态" prop="queryCond.runStatus">
         <el-select
           v-model="queryParam.queryCond.runStatus" placeholder="请选择状态" clearable size="small"
-          style="width: 140px"
         >
           <el-option
             v-for="item in AiRunStatus.getList()" :key="item.value" :label="item.label"
@@ -26,7 +25,6 @@
       <el-form-item label="运行模式" prop="queryCond.runMode">
         <el-select
           v-model="queryParam.queryCond.runMode" placeholder="请选择模式" clearable size="small"
-          style="width: 140px"
         >
           <el-option
             v-for="item in AiRunMode.getList()" :key="item.value" :label="item.label"

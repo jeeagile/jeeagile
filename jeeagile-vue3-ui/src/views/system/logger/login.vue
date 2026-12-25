@@ -6,7 +6,7 @@
                   size="small" @keyup.enter="handleQuery"/>
       </el-form-item>
       <el-form-item label="状态" prop="status">
-        <el-select v-model="queryParam.queryCond.status" placeholder="登录状态" clearable size="small" style="width: 240px">
+        <el-select v-model="queryParam.queryCond.status" placeholder="登录状态" clearable size="small">
           <el-option v-for="item in AgileSuccessFail.getList()" :key="item.value" :label="item.label"
                      :value="item.value"/>
         </el-select>

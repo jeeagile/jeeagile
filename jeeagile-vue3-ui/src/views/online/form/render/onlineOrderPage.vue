@@ -3,8 +3,7 @@
     <el-form ref="queryForm" label-width="80px" size="small" :inline="true" v-show="showSearch">
       <drag-widget-filter>
         <el-form-item label="流程状态">
-          <el-select class="filter-item" v-model="processOrderStatus" :clearable="true" placeholder="流程状态"
-                     style="width: 250px">
+          <el-select class="filter-item" v-model="processOrderStatus" :clearable="true" placeholder="流程状态">
             <el-option v-for="item in ProcessOrderStatus.getList()" :key="item.value" :label="item.label"
                        :value="item.value"/>
           </el-select>

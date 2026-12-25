@@ -10,8 +10,7 @@
                   style="width: 240px" @keyup.enter="handleQuery"/>
       </el-form-item>
       <el-form-item label="字典状态" prop="status">
-        <el-select v-model="queryParam.queryCond.dictStatus" placeholder="字典状态" clearable size="small"
-                   style="width: 240px">
+        <el-select v-model="queryParam.queryCond.dictStatus" placeholder="字典状态" clearable size="small">
           <el-option v-for="item in AgileNormalDisable.getList()" :key="item.value"
                      :label="item.label" :value="item.value"/>
         </el-select>

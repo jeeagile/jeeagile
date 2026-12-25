@@ -10,14 +10,13 @@
                   size="small" @keyup.enter="handleQuery"/>
       </el-form-item>
       <el-form-item label="操作类型" prop="operateType">
-        <el-select v-model="queryParam.queryCond.operateType" placeholder="操作类型" clearable size="small"
-                   style="width: 240px">
+        <el-select v-model="queryParam.queryCond.operateType" placeholder="操作类型" clearable size="small">
           <el-option v-for="item in AgileOperateType.getList()" :key="item.value" :label="item.label"
                      :value="item.value"/>
         </el-select>
       </el-form-item>
       <el-form-item label="状态" prop="status">
-        <el-select v-model="queryParam.queryCond.status" placeholder="操作状态" clearable size="small" style="width: 240px">
+        <el-select v-model="queryParam.queryCond.status" placeholder="操作状态" clearable size="small">
           <el-option v-for="item in AgileSuccessFail.getList()" :key="item.value" :label="item.label"
                      :value="item.value"/>
         </el-select>

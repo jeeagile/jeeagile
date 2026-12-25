@@ -214,7 +214,8 @@
 
     .tags-view-wrapper {
       .tags-view-item {
-        display: inline-block;
+        display: inline-flex;
+        align-items: center;
         position: relative;
         cursor: pointer;
         height: 26px;
@@ -286,17 +287,11 @@
       .el-icon-close {
         width: 16px;
         height: 16px;
-        vertical-align: 2px;
+        margin-left: 3px;
         border-radius: 50%;
         text-align: center;
         transition: all .3s cubic-bezier(.645, .045, .355, 1);
         transform-origin: 100% 50%;
-
-        &:before {
-          transform: scale(.6);
-          display: inline-block;
-          vertical-align: -3px;
-        }
 
         &:hover {
           background-color: #b4bccc;
